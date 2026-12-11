@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[textwidth=6.1in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\win}[2]{[#1,#2]_{\T}}
+\title[Propagation of contact on time scales]{Propagation of contact between lower and upper\\ solutions on time scales}
+\author{John M. Davis}
+\date{December 11, 2026}
+\hypersetup{pdftitle={Propagation of contact between lower and upper solutions on time scales},pdfauthor={John M. Davis}}
+\begin{document}
+\begin{abstract}
+Bohner and Peterson's Theorem~6.59 asserts that ordered lower and upper solutions with common Cauchy data coincide under uniqueness of the initial value problem. A pair of Dirichlet problems detects equality at their endpoints. On a mixed time scale some points can never be right endpoints of these problems. We show how continuity of the velocities and the forward jump identity extend endpoint agreement to the entire boundary interval. Lean verifies the mixed example and the reconstruction argument using ambient delta derivatives.
+\end{abstract}
+\maketitle
+
+\section{Which points can a Dirichlet problem detect?}
+On the time scale $\T=[-1,0]\cup\{1,2\}$, the forward jump $\sigma$ fixes every point of $[-1,0)$ and sends $0$ to $1$, then $1$ to $2$. Hence
+\[
+                  \sigma^2(\T)=[-1,0)\cup\{2\}.
+\]
+Taking $a=-1$ and $b=0$ gives $J=\T$. A Dirichlet problem with right endpoint $\sigma^2(s)$ can never end at $0$ or $1$. Suppose two functions with continuous delta velocities agree at every point of $\sigma^2(\T)$. Continuity gives agreement at $0$. Their velocities agree just to the left of $0$, hence also at $0$ by continuity. The identity $x(1)=x(0)+x^\Delta(0)$ now gives agreement at $1$. Both steps will be needed on a general time scale, where the available endpoints may only accumulate at the point of interest.
+
+Let $\T$ be a time scale, $\mu(t)=\sigma(t)-t$, and $\win{a}{b}=[a,b]\cap\T$. Fix $a,b\in\T$ with $a\le b$, put $c=\sigma(b)$, $d=\sigma^2(b)$, and assume $a<d$. Write $I=\win{a}{b}$, $J=\win{a}{d}$, and $x^\sigma(t)=x(\sigma(t))$. We consider
+\begin{equation}\label{eq}
+                     x^{\Delta\Delta}(t)=f(t,x^\sigma(t)),\qquad t\in I .
+\end{equation}
+We use the ambient regularity convention of the Archive of Formalized Time Scales (AFTS). A function has velocity and acceleration witnesses $v,w$ with $x^\Delta=v$, $v^\Delta=w$ on $\T^\kappa$, and $w$ rd-continuous on $\T$. Derivative symbols below denote these witnesses, including their specified endpoint values.
+
+\begin{theorem}[Ambient formulation of the contact theorem]\label{main}
+Suppose $f:I\times\R\to\R$ is continuous and initial value problems for \eqref{eq} have two-sided uniqueness on subintervals. Let $\alpha\le\beta$ on $J$ be lower and upper solutions, respectively, so on $I$
+\[
+ \alpha^{\Delta\Delta}(t)\ge f(t,\alpha^\sigma(t)),\qquad
+ \beta^{\Delta\Delta}(t)\le f(t,\beta^\sigma(t)).
+\]
+If $\alpha(o)=\beta(o)$ and $\alpha^\Delta(o)=\beta^\Delta(o)$ at some $o\in\win{a}{c}$, then $\alpha=\beta$ on $J$.
+\end{theorem}
+
+
+\subsection*{Comparison with the published hypotheses}
+Ak{\i}n \cite[Theorem~9]{Akin} and Bohner and Peterson \cite[Theorem~6.59]{BP} assume continuity of $f$ on $I\times\R$, uniqueness of solutions of initial value problems, order on $J$, and common value and delta derivative at a point of $[a,c]_{\T}$. Both conclude equality of the barrier values on $J$. Ak{\i}n's class $D$ requires a continuous first delta derivative on $[a,c]_{\T}$ and an rd-continuous second delta derivative on $I$. Bohner and Peterson use $C^2_{\rm rd}$ in Definition~6.53. Our witnesses impose regularity on the ambient time scale even when the equation is required only on $I$. We do not prove that every pair of interval barriers in the printed solution classes admits such extensions.
+
+Both printed proofs invoke uniqueness for two solutions on a shorter interval, with the common data possibly at its right end. The next section states this quantifier explicitly. The barrier existence theorem supplies the two solutions to which uniqueness applies. No condition of monotonicity in $x$ enters the argument.
+
+\subsection*{The endpoint in the shorter problem}
+In the right-dense case of their proofs, the authors choose a point $t_2$ beyond contact and prescribe a boundary value there, invoking Ak{\i}n's Theorem~5 or Bohner and Peterson's Theorem~6.54. To use those theorems with the ambient jump, one needs a shorter equation interval $[p,q]_{\T}$ whose terminal boundary point is $t_2=\sigma^2(q)$. The mixed example shows why an arbitrary choice of $t_2$ requires justification. We keep the ambient jump throughout, prove agreement at the available endpoints, and use Lemma~\ref{fill} to reach every other point. This also avoids selecting a first interval of strict separation after contact.
+
+\section{Contact forces agreement at both boundary points}
+For $a\le p\le q\le b$ in $\T$ with $p<\sigma^2(q)$, write $D=\sigma^2(q)$. The equation on $\win{p}{q}$ has boundary points $p,D$. The uniqueness hypothesis means that two solutions there with the same value and velocity at any point of $\win{p}{\sigma(q)}$ agree on $\win{p}{D}$. They may have different prescribed boundary data.
+
+\begin{lemma}\label{ends}
+Suppose the point of contact $o$ belongs to $\win{p}{\sigma(q)}$. If $o<D$, or if $p<o=D$ and $o$ is left-dense, then $\alpha(p)=\beta(p)$ and $\alpha(D)=\beta(D)$.
+\end{lemma}
+\begin{proof}
+Apply Theorem~6.54 of \cite{BP} twice, with boundary data $(\alpha(p),\alpha(D))$ for the first solution and $(\beta(p),\beta(D))$ for the second. Each solution $x$ lies between the barriers on $\win{p}{D}$, so $x(o)=\alpha(o)=\beta(o)$.
+
+To compare velocities, consider either nonnegative gap $g=x-\alpha$ or $g=\beta-x$. If $o<D$ and $\sigma(o)>o$, the jump identity gives $\mu(o)g^\Delta(o)=g(\sigma(o))\ge0$. If $o<D$ and $\sigma(o)=o$, arbitrarily close points of $\T$ lie to its right. A negative velocity at $o$ would stay strictly negative nearby by continuity and, by delta integration from $o$, make $g$ negative at those points. Thus both gaps have nonnegative velocity at $o$. Their velocities sum to $\beta^\Delta(o)-\alpha^\Delta(o)=0$, so both vanish. At a left-dense right endpoint the argument runs from the left: a positive velocity would give $g(s)<g(o)=0$ for nearby $s<o$. Again both velocities vanish.
+
+The two trapped solutions therefore have the same Cauchy data at $o$. By uniqueness they agree on $\win{p}{D}$. Evaluating at $p$ and $D$ gives the two claimed equalities.
+\end{proof}
+
+There is one terminal case to settle before using the lemma. If the given contact is $o=d$ and $d$ is left-scattered, let $r=\rho(d)$ and $g=\beta-\alpha$. Here $d=c$, since $o\le c\le d$. Thus $r\in I$ and $\sigma(r)=d$. The two barrier inequalities at $r$ have the same forcing value, giving $g^{\Delta\Delta}(r)\le0$. The jump identities give
+\[
+ 0=g^\Delta(d)=g^\Delta(r)+\mu(r)g^{\Delta\Delta}(r),\qquad
+ 0=g(d)=g(r)+\mu(r)g^\Delta(r).
+\]
+The first implies $g^\Delta(r)\ge0$. Since $g(r)\ge0$ and $\mu(r)>0$, the second gives $g(r)=g^\Delta(r)=0$. We may use $r$ as the contact point in place of $d$. Henceforth $o<d$ or $o=d$ is left-dense.
+
+For $t\in J$ with $t<o$, take $(p,q)=(t,b)$ in Lemma~\ref{ends}. This is allowed since $t<o\le\sigma(b)$ implies $t\le b$. We obtain agreement throughout $\win{a}{o}$. For $s\in I$ with $\sigma^2(s)>o$, take $(p,q)=(a,s)$: the inequality $o<\sigma^2(s)$ implies $o\le\sigma(s)$. Thus the barriers agree at every $\sigma^2(s)$, $s\in I$. They also agree at $\sigma(a)$: if $a<o$ then $\sigma(a)\le o$, and if $a=o$ the jump identity uses their common Cauchy data.
+
+
+\section{Recovering the remaining points}
+\begin{lemma}\label{fill}
+Let $g$ have a continuous delta velocity on $\T$. Suppose $g(a)=g(\sigma(a))=0$ and $g(\sigma^2(s))=0$ for every $s\in I$. Then $g=0$ on $J$.
+\end{lemma}
+\begin{proof}
+First let $t\in J$ be left-dense with $t>a$. Every left neighborhood of $t$ contains a zero of $g$ strictly below $t$. Indeed, choose three points $a<x<y<z<t$ of $\T$ in that neighborhood. Since $z<t\le\sigma^2(b)$, we have $y\le\sigma(b)$ and $x\le b$. Thus $x\in I$, and
+\[
+                      x\le \sigma^2(x)\le\sigma(y)\le z<t .
+\]
+This supplies the desired zero. Continuity now gives $g(t)=0$. If $g^\Delta(t)>0$, continuity of the velocity bounds it below by a positive constant on a neighborhood of $t$ in $\T$. Integrating between two distinct zeros in that neighborhood would give a strictly positive difference. Applying the same argument to $-g$ excludes $g^\Delta(t)<0$. Hence
+\begin{equation}\label{dense}
+             g(t)=g^\Delta(t)=0\qquad(t\in J,\ t>a,\ t\text{ left-dense}).
+\end{equation}
+
+Next we show $g(\sigma(s))=0$ for every $s\in I$. This is given for $s=a$. If $s>a$ is left-scattered, its predecessor $r=\rho(s)$ belongs to $I$, and $\sigma(s)=\sigma^2(r)$. If $s>a$ is left-dense, use \eqref{dense} in the jump identity $g(\sigma(s))=g(s)+\mu(s)g^\Delta(s)$ when $\sigma(s)>s$; when $\sigma(s)=s$, the value equality alone suffices.
+
+Finally $g(a)=g(d)=0$ by hypothesis. For $a<t<d$ in $\T$, the left-dense case follows from \eqref{dense}. In the left-scattered case $t\le c$ and $\rho(t)<t\le\sigma(b)$, so $\rho(t)\in I$. The single-jump equality just proved gives $g(t)=g(\sigma(\rho(t)))=0$.
+\end{proof}
+
+Apply Lemma~\ref{fill} to $g=\beta-\alpha$ using the equalities obtained in Section~2. This completes the proof of Theorem~\ref{main}.
+
+\subsection*{What Lean verified}
+The proof of \texttt{Window.theorem659} uses AFTS's ambient lower- and upper-solution predicates. Its hypothesis \texttt{UniqueIVPs} is precisely the two-sided uniqueness assumption stated at the start of Section~2. The checked proof applies \texttt{theorem654} on smaller windows, proves the value and velocity comparisons at contact, handles the left-scattered terminal case, and reconstructs equality on all of $J$. Its conclusion concerns the barrier values at every point of that closed interval. For the opening example, \texttt{Mixed659.endpoint\_image} computes the exact image of the double jump and \texttt{Mixed659.omitted} excludes $0$ and $1$. For two functions with AFTS regularity, \texttt{Mixed659.recover} deduces equality of their values and velocities at $0$ and of their values at $1$ from equality at the double jumps alone. The general reconstruction is checked for pairs with the ambient \texttt{IsC2rd} witnesses. Lean~4.36.0 checked these results against AFTS revision \texttt{28a1f474}. The axiom audit lists \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\subsection*{Acknowledgment} OpenAI Codex assisted in developing and checking the Lean proof and in drafting this note.
+\begin{thebibliography}{2}
+\bibitem{Akin} E. Ak{\i}n, \emph{Boundary value problems for a differential equation on a measure chain}, Panamer. Math. J. \textbf{10} (2000), no.~3, 17--30.
+\bibitem{BP} M. Bohner and A. Peterson, \emph{Dynamic Equations on Time Scales: An Introduction with Applications}, Birkh\"auser, Boston, 2001, \S6.6, especially pp.~284--285.
+\end{thebibliography}
+\end{document}
+
+
+
+

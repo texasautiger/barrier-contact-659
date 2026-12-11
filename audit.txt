@@ -1,0 +1,17 @@
+def TimeScale.Inequalities.Green650.Window.UniqueIVPs : {T : TimeScale} → Window T → (ℝ → ℝ → ℝ) → Prop :=
+fun {T} W f =>
+  ∀ (V : Window T),
+    V.I ⊆ W.I →
+      ∀ {A B C D : ℝ} {x v w y p q : ℝ → ℝ} {t : ℝ},
+        TimeScale.Inequalities.IsBVPSolution T f V.a V.b A B x v w →
+          TimeScale.Inequalities.IsBVPSolution T f V.a V.b C D y p q →
+            t ∈ interval T V.a V.c → x t = y t → v t = p t → ∀ k ∈ V.J, x k = y k
+TimeScale.Inequalities.Green650.Window.theorem659 {T : TimeScale} (W : Window T) {f : ℝ → ℝ → ℝ}
+  {l lv lw u uv uw : ℝ → ℝ} (hf : ContinuousOn (fun p => f p.1 p.2) (W.I ×ˢ Set.univ)) (uniq : W.UniqueIVPs f)
+  (hl : TimeScale.Inequalities.IsLowerSolution T f W.a W.b l lv lw)
+  (hu : TimeScale.Inequalities.IsUpperSolution T f W.a W.b u uv uw) (ord : ∀ t ∈ W.J, l t ≤ u t) {t₀ : ℝ}
+  (h₀ : t₀ ∈ interval T W.a W.c) (val : l t₀ = u t₀) (vel : lv t₀ = uv t₀) (t : ℝ) : t ∈ W.J → l t = u t
+'TimeScale.Inequalities.Green650.Window.theorem659' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Green650.Mixed659.endpoint_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Green650.Mixed659.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Green650.Mixed659.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
